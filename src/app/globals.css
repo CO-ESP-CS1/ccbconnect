@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* 🎨 Thème clair – lumineux, paisible */
+:root {
+  --background: #fafafa;        /* Blanc cassé, doux pour les yeux */
+  --foreground: #1e1e1e;        /* Gris anthracite élégant */
+  --accent: #d4af37;            /* Doré doux – symbole de lumière divine */
+  --text-muted: #555555;        /* Gris moyen pour le texte secondaire */
+}
+
+/* 🌙 Thème sombre – plus spirituel et doux, sans noir pur */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #121212;      /* Gris très foncé au lieu de noir */
+    --foreground: #f5f5f5;      /* Blanc cassé */
+    --accent: #e6c46b;          /* Doré plus chaud */
+    --text-muted: #aaaaaa;      /* Gris doux */
+  }
+}
+
+/* ✨ Application du thème global */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), "Poppins", "Inter", sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+}
+
+/* 🌸 Styles généraux */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 🎁 Petits extras pour l’identité visuelle de la CCB */
+h1, h2, h3 {
+  color: var(--foreground);
+  font-weight: 700;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: #b9962d; /* Doré plus foncé au survol */
+}
+
+p {
+  color: var(--text-muted);
+}
